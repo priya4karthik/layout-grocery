@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Market</title>
+    <link href="images/logo.png" rel="icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Nunito Sans", sans-serif;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR */
+      .nav-link {
+        font-weight: 700;
+      }
+      .nav-link:hover {
+        color: #4caf50;
+      }
+      .nav-link.active {
+        color: #4caf50 !important;
+      }
+      .navbar-toggler {
+        border: none;
+      }
+      .navbar-toggler-icon {
+        filter: invert(1);
+      }
+
+      /* HEADER */
+      .header-bottom {
+        padding: 20px 0;
+      }
+      .search-box {
+        background: #4caf50;
+        border-radius: 50px;
+        padding: 8px 20px;
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+      .search-box input {
+        background: #4caf50 !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #fff !important;
+        padding: 0;
+      }
+      .search-box input::placeholder {
+        color: #eaffea;
+      }
+      .search-box input:focus {
+        outline: none;
+        background: #4caf50 !important;
+        color: #fff;
+      }
+      .search-box button {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #4caf50;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        color: white;
+      }
+
+      /* REGISTER */
+      .register-btn {
+        background: #4caf50;
+        color: #fff;
+        border: none;
+        padding: 8px 22px;
+        border-radius: 8px;
+        font-size: 17px;
+        transition: all 0.3s ease;
+      }
+      .register-btn:hover {
+        background: #388e3c;
+        box-shadow: 0 6px 16px rgba(76, 175, 80, 0.35);
+        transform: translateY(-1px);
+      }
+
+      /* ICONS */
+      .user-icons i {
+        font-size: 22px;
+        color: #4caf50;
+        cursor: pointer;
+      }
+      .user-icons i:hover {
+        color: #000;
+      }
+/* Dropdown */
+.profile-dropdown{
+    position:absolute;
+    top:55px;
+    right:0;
+    width:260px;
+    background:#4CAF50;
+    border-radius:10px;
+    display:none;
+    z-index:3000;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    overflow:hidden;
+    text-align: left;
+}
+
+.profile-title{
+    padding:15px;
+    font-size:20px;
+    color:#fff;
+    font-weight:700;
+    border-bottom:1px solid rgba(255,255,255,.3);
+}
+
+.profile-dropdown a{
+    display:block;
+    padding:12px 15px;
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.profile-dropdown a:hover{
+    background:rgba(0,0,0,.1);
+}
+
+.profile-dropdown .logout{
+    font-weight:700;
+}
+      /* MODAL */
+      .auth-modal {
+        border-radius: 18px;
+        overflow: hidden;
+        min-height: 420px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      }
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 10;
+        background-color: #fff;
+        border-radius: 50%;
+      }
+
+      /* FORM */
+      .auth-form {
+        background: #fff;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+      }
+      .auth-input {
+        border-radius: 30px;
+        padding: 14px 20px;
+        border: 1.5px solid #64bd5c;
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+      .auth-btn {
+        background: #4caf50;
+        color: #fff;
+        border-radius: 30px;
+        font-size: 14px;
+        padding: 10px 30px;
+        border: 2px solid #4caf50;
+        transition: all 0.3s ease;
+      }
+      .auth-btn:hover {
+        background: #f29b03;
+        color: white;
+        border-color: #4caf50;
+        box-shadow: 0 8px 18px rgba(76, 175, 80, 0.35);
+        transform: translateY(-1px);
+      }
+
+      /* SUCCESS OVERLAY */
+      .success-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(76, 175, 80, 0.9);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        font-weight: 600;
+        text-align: center;
+        border-radius: 18px;
+        z-index: 99;
+        display: none;
+        padding: 20px;
+      }
+      .success-overlay.signup {
+        right: 0;
+        left: auto;
+        background: rgba(242, 155, 3, 0.9);
+      }
+
+      /* DIVIDER */
+      .divider {
+        text-align: center;
+        margin: 30px 0 20px;
+        position: relative;
+        font-size: 14px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 120px;
+        height: 1px;
+        background: rgb(93, 87, 87);
+      }
+      .divider::before {
+        left: 0;
+      }
+      .divider::after {
+        right: 0;
+      }
+
+      /* SOCIAL ICONS */
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+        border: 1px solid #4caf50;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      .social-icons img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        cursor: pointer;
+      }
+
+      /* IMAGE */
+      .auth-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: #f29b03;
+        color: #000;
+        padding: 50px 0 20px;
+        font-family: "Nunito Sans", sans-serif;
+        margin-top: auto;
+      }
+      .footer h6 {
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+      .footer a {
+        display: block;
+        color: #000;
+        text-decoration: none;
+        margin-bottom: 8px;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+      .profile-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+      }
+      .footer-social-icons i {
+        font-size: 21px;
+        background: #fff;
+        padding: 8px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(0, 0, 0, 0.2);
+        margin-top: 10px;
+        padding-top: 15px;
+        font-size: 14px;
+        text-align: center;
+      }
+      .footer-social-icons i:hover {
+        transform: scale(1.1);
+      }
+      @media (max-width: 768px) {
+        .footer {
+          text-align: center;
+        }
+        .footer-social-icons {
+          justify-content: center;
+        }
+        .footer-img {
+          justify-content: center;
+          align-items: center;
+        }
+      }
+      .profile-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* ---------- STEPS ---------- */
+.steps{
+    background:#4CAF50;
+    color:#fff;
+    padding:18px;
+    border-radius:10px;
+    max-width:700px;
+    margin:30px auto;
+    display:flex;
+    justify-content:space-around;
+}
+.steps span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+}
+
+/* ---------- PRODUCT ROW ---------- */
+.product-row{
+    background:#fff;
+    border:1px solid #333;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:15px;
+}
+.product-row img{
+    width:90px;
+}
+.product-name{font-weight:600;}
+.product-date{font-weight:500;}
+.product-price{
+    margin-left:auto;
+    font-weight:700;
+}
+
+/* ---------- SUMMARY ---------- */
+.summary{
+    background:#fff;
+    border:1px solid #333;
+    border-radius:8px;
+    padding:20px;
+}
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+.summary hr{margin:15px 0;}
+
+/* PAYMENT CONTAINER */
+.payment-box{
+    max-width:520px;
+    margin:50px auto;
+}
+
+/* DROPDOWN */
+.payment-select{
+    padding:14px;
+    border-radius:8px;
+}
+
+/* PAYMENT DETAILS */
+.payment-details{
+    background:#4CAF50;
+    color:#fff;
+    padding:30px;
+    border-radius:12px;
+    margin-top:20px;
+    display:none;
+    position:relative;
+}
+
+/* BUTTON */
+.black-btn{
+    background:#000;
+    color:#fff;
+    border:none;
+    padding:12px 35px;
+    border-radius:8px;
+}
+
+/* FORM */
+.form-control{
+    border:none;
+    border-radius:4px;
+}
+
+/* SECTIONS */
+.upi-section,
+.details-form{
+    display:none;
+}
+
+/* SUCCESS OVERLAY */
+.success-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    border-radius:12px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.success-box{
+    background:#fff;
+    color:#4CAF50;
+    padding:30px 40px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.tick{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:4px solid #4CAF50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin:auto;
+}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+    .product-row{
+        flex-direction:column;
+        text-align:center;
+    }
+    .product-price{
+        margin-left:0;
+    }
+}
+
+.payment-box{
+    max-width:520px;
+    margin:60px auto;
+}
+
+.payment-details{
+    background:#4CAF50;
+    color:#fff;
+    padding:30px;
+    border-radius:12px;
+    margin-top:20px;
+    display:none;
+    position:relative;
+}
+
+.black-btn{
+    background:#000;
+    color:#fff;
+    border:none;
+    padding:12px 35px;
+    border-radius:8px;
+}
+
+.upi-section,
+.details-form{
+    display:none;
+}
+
+.success-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    border-radius:12px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.success-box{
+    background:#fff;
+    color:#4CAF50;
+    padding:30px 40px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.tick{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:4px solid #4CAF50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin:auto;
+}
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="header-bottom">
+      <div class="container">
+        <div class="row align-items-center text-center text-md-start">
+          <div class="col-md-3 mb-3 mb-md-0">
+            <img src="images/logo.png" width="100" height="80" alt="logo" />
+          </div>
+          <div class="col-md-6 mb-3 mb-md-0">
+            <div class="search-box">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search Product Categories"
+              />
+              <button><i class="bi bi-search"></i></button>
+            </div>
+          </div>
+          <div class="col-md-3 text-center text-md-end">
+            <button
+              id="registerBtn"
+              class="register-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#loginModal"
+            >
+              Register
+            </button>
+            <div
+              id="userIcons"
+              class="user-icons d-none align-items-center justify-content-end gap-3 position-relative" >
+              
+              <a href="whishlist.html"><i class="bi bi-heart"></i></a>
+              <a href="addtocart.html"><i class="bi bi-cart"></i></a>
+              <i class="bi bi-bell" id="notificationBell"></i>
+              <img
+                src="images/profile.png"
+                class="profile-img"
+                width="36"
+                height="36"
+                onclick="toggleProfileMenu()"
+              />
+                <div class="profile-dropdown" id="profileMenu">
+        <div class="profile-title">My Accounts</div>
+        <a href="myaccount.html">Personal Information</a>
+        <a href="myorder.html">My order</a>
+        <a href="trackorder.html">Tracking order</a>
+        <a href="passwordmanager.html">Password Manager</a>
+        <a href="logout.html" class="logout" onclick="logout()">Logout</a>
+    </div>
+</div>
+              <!-- <button style="border: none; color: #4caf50" onclick="logout()">
+                Logout
+              </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <button
+          class="navbar-toggler text-white"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-center" id="menu">
+          <ul class="navbar-nav gap-4 gap-lg-5 text-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shopping.html">Shopping</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="category.html">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blogs.html">Blogs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content auth-modal">
+          <button
+            type="button"
+            class="btn-close modal-close"
+            data-bs-dismiss="modal"
+          ></button>
+          <div class="row g-0 h-100">
+            <div class="col-lg-6 auth-form">
+              <div class="success-overlay" id="loginSuccess">
+                ✅ Login Successful! Welcome back.
+              </div>
+              <h2 class="fw-bold mb-4 text-center">Login Here!</h2>
+              <input
+                type="email"
+                class="form-control auth-input"
+                placeholder="Enter your e-mail"
+              />
+              <input
+                type="password"
+                class="form-control auth-input"
+                placeholder="Password"
+              />
+              <div
+                class="d-flex align-items-center justify-content-between mb-4"
+              >
+                <button class="btn auth-btn px-5" onclick="loginUser()">
+                  Login
+                </button>
+                <a href="#" class="forgot-link">Forget your password?</a>
+              </div>
+              <div class="divider">Sign Up Using</div>
+              <div class="social-icons">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/281/281764.png"
+                />
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                />
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+                />
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                />
+              </div>
+              <p class="text-center mt-4 small">
+                Don’t have an account?
+                <span
+                  class="create-link text-warning"
+                  style="cursor: pointer"
+                  onclick="toggleModal('loginModal','registerModal')"
+                  >Create New Account</span
+                >
+              </p>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block auth-image">
+              <img src="images/loginpage.png" alt="groceries" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content auth-modal">
+          <button
+            type="button"
+            class="btn-close modal-close"
+            data-bs-dismiss="modal"
+          ></button>
+          <div class="row g-0 h-100">
+            <div class="col-lg-6 d-none d-lg-block auth-image">
+              <img src="images/signup.png" alt="groceries" />
+            </div>
+            <div class="col-lg-6 auth-form">
+              <div class="success-overlay signup" id="signupSuccess">
+                🎉 Signup Successful! Your account is ready.
+              </div>
+              <h2 class="fw-bold mb-4 text-center">Sign Up</h2>
+              <input
+                type="text"
+                class="form-control auth-input"
+                placeholder="Enter your Full Name"
+              />
+              <input
+                type="email"
+                class="form-control auth-input"
+                placeholder="Enter your E-mail"
+              />
+              <input
+                type="password"
+                class="form-control auth-input"
+                placeholder="Password"
+              />
+              <div
+                class="d-flex align-items-center justify-content-between mb-4"
+              >
+                <button class="btn auth-btn px-5" onclick="registerUser()">
+                  Sign up
+                </button>
+              </div>
+              <p class="text-center mt-4 small">
+                Already have an account?
+                <span
+                  class="create-link text-warning"
+                  style="cursor: pointer"
+                  onclick="toggleModal('registerModal','loginModal')"
+                  >Login</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="container">
+
+    <!-- STEPS -->
+    <div class="steps">
+        <span>○ Product cart</span>
+        <span>○ Check out page</span>
+        <span>● Payment page</span>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="product-row">
+        <img src="images/wheat.png">
+        <div class="product-name">Ashirvaad Attaas</div>
+        <div class="product-date">22 August 2025</div>
+        <div class="product-price">$200</div>
+    </div>
+
+    <div class="product-row">
+        <img src="images/banana.png">
+        <div class="product-name">Fresh Banana</div>
+        <div class="product-date">22 August 2025</div>
+        <div class="product-price">$14</div>
+    </div>
+
+    <div class="product-row">
+        <img src="images/cabbage.png">
+        <div class="product-name">Cabbage</div>
+        <div class="product-date">22 August 2025</div>
+        <div class="product-price">$134</div>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="row g-4 mt-3">
+
+        <!-- SUMMARY -->
+        <div class="col-lg-4">
+            <div class="summary">
+                <h6>Order Summary</h6>
+
+                <div class="summary-row"><span>Items</span><span>3</span></div>
+                <div class="summary-row"><span>Subtotal</span><span>$348</span></div>
+                <div class="summary-row"><span>Shipping</span><span>Rs.00.0</span></div>
+                <div class="summary-row"><span>Taxes</span><span>Rs.00.0</span></div>
+                <div class="summary-row"><span>Coupen Discount</span><span>$100</span></div>
+
+                <hr>
+
+                <div class="summary-row fw-bold fs-5">
+                    <span>Total</span><span>$248</span>
+                </div>
+            </div>
+        </div>
+
+<div class="payment-box">
+
+    <!-- PAYMENT DROPDOWN -->
+    <select id="paymentSelect" class="form-select">
+        <option value="">Choose payment</option>
+        <option value="gpay">Google Pay</option>
+        <option value="phonepe">PhonePe</option>
+        <option value="paypal">Paypal</option>
+    </select>
+
+    <!-- PAYMENT DETAILS -->
+    <div class="payment-details" id="paymentDetails">
+
+        <h5 class="text-center mb-4">Payment Details</h5>
+
+        <!-- UPI SECTION -->
+        <div class="upi-section text-center" id="upiSection">
+            <p>UPI PAYMENT :</p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Google_Pay_Logo.svg" width="60">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg" width="60">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="60">
+
+            <div class="mt-4">
+                <button class="black-btn" id="enterDetails">Enter a Details</button>
+            </div>
+        </div>
+
+        <!-- DETAILS FORM -->
+        <div class="details-form" id="detailsForm">
+            <div class="mb-3">
+                <label>Enter Name :</label>
+                <input type="text" class="form-control">
+            </div>
+
+            <div class="mb-4">
+                <label>Enter UPI ID :</label>
+                <input type="text" class="form-control">
+            </div>
+
+            <div class="text-center">
+                <button class="black-btn" id="confirmPayment">Confirm payment</button>
+            </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-overlay" id="successOverlay">
+            <div class="success-box">
+                <div class="tick">✓</div>
+                <h5 class="mt-3">Payment Done</h5>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+</div>
+ 
+</div></div>
+<div style="margin: 20px;"></div>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <!-- <img src="images/footer-img.png" height="95" class="mb-3" /> <br> -->
+        <div class="row">
+          <!-- <div class="col-md-3 mb-4">
+    <img src="images/logo.png" class="profile-circle">
+    <img src="images/footer-img.png" height="95" class="footer-img">
+    <p class="fw-semibold">Follow Us On :</p>
+    <div class="footer-social-icons d-flex">
+        <i class="bi bi-facebook"></i>
+        <i class="bi bi-instagram"></i>
+        <i class="bi bi-whatsapp"></i>
+    </div>
+</div> -->
+          <!-- LEFT -->
+           
+          <div class="col-md-3 mb-4 text-center">
+            <!-- Logo on top -->
+            <img src="images/logo.png" width="100" height="80" class="mb-3" /><br>
+
+            <!-- Profile Image -->
+            <!-- <img src="images/footer-img.png" height="95" class="mb-3" /> -->
+
+            <!-- Follow Us Text -->
+            <p class="fw-semibold mb-2">Follow Us On :</p>
+
+            <!-- Social Icons -->
+            <div
+              class="footer-social-icons d-flex justify-content-center gap-2"
+            >
+              <i class="bi bi-facebook"></i>
+              <i class="bi bi-instagram"></i>
+              <i class="bi bi-whatsapp"></i>
+            </div>
+          </div>
+
+          <div class="col-md-2 mb-4">
+            <h6>Company</h6>
+            <a href="#">About us</a>
+            <a href="#">Blog</a>
+            <a href="#">Contact us</a>
+            <a href="#">Career</a>
+          </div>
+          <div class="col-md-2 mb-4">
+            <h6>Customer Service</h6>
+            <a href="#">My Account</a>
+            <a href="#">Track your order</a>
+            <a href="#">Return</a>
+            <a href="#">FAQ</a>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h6>Our Information</h6>
+            <a href="#">Privacy</a>
+            <a href="#">User terms & Conditions</a>
+            <a href="#">Return Policy</a>
+          </div>
+          <div class="col-md-2 mb-4">
+            <h6>Contact Info</h6>
+            <p>123-456-789</p>
+            <p>example@gmail.com</p>
+            <p>72, North Street<br />Mumbai-001</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          © 2025 My Market. All rights reserved.<br />
+          <a href="#">Terms & Conditions | Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- NOTIFICATION POPUP -->
+    <div
+      id="notificationPopup"
+      class="notification-popup"
+      style="
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: #4caf50;
+        color: #000;
+        padding: 16px 20px;
+        border-radius: 10px;
+        display: none;
+        z-index: 9999;
+        width: 850px;
+      "
+    >
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <strong>Order Updates</strong
+        ><button class="close-btn" onclick="closeNotification()">×</button>
+      </div>
+      <ul style="padding-left: 18px; margin: 0; list-style: disc">
+        <li>
+          Your order has been placed successfully! We'll notify you once it's
+          out for delivery.
+        </li>
+        <li>
+          Good news! Your groceries are on the way. Track your delivery in real
+          time.
+        </li>
+        <li>Your order has been delivered. Thank you for shopping with us!</li>
+      </ul>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function toggleModal(closeId, openId) {
+        bootstrap.Modal.getInstance(document.getElementById(closeId)).hide();
+        new bootstrap.Modal(document.getElementById(openId)).show();
+      }
+
+      function updateNavbar() {
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+        const registerBtn = document.getElementById("registerBtn");
+        const userIcons = document.getElementById("userIcons");
+        if (isLoggedIn === "true") {
+          registerBtn.classList.add("d-none");
+          userIcons.classList.remove("d-none");
+          userIcons.classList.add("d-flex");
+        } else {
+          registerBtn.classList.remove("d-none");
+          userIcons.classList.add("d-none");
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("isLoggedIn");
+        window.location.reload();
+      }
+
+      function loginUser() {
+        const modalEl = document.getElementById("loginModal");
+        const modal =
+          bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+
+        // Show success overlay
+        const overlay = document.getElementById("loginSuccess");
+        overlay.style.display = "flex";
+
+        // Hide overlay after 2 sec, then close modal
+        setTimeout(() => {
+          overlay.style.display = "none";
+          modal.hide(); // <- closes the modal
+        }, 2000);
+
+        localStorage.setItem("isLoggedIn", "true");
+        updateNavbar();
+      }
+
+      function registerUser() {
+        const modalEl = document.getElementById("registerModal");
+        const modal =
+          bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+
+        // Show success overlay
+        const overlay = document.getElementById("signupSuccess");
+        overlay.style.display = "flex";
+
+        // Hide overlay after 2 sec, then close modal
+        setTimeout(() => {
+          overlay.style.display = "none";
+          modal.hide(); // <- closes the modal
+        }, 2000);
+
+        localStorage.setItem("isLoggedIn", "true");
+        updateNavbar();
+      }
+
+      // Notification popup
+      const bell = document.getElementById("notificationBell");
+      const popup = document.getElementById("notificationPopup");
+      bell.addEventListener(
+        "click",
+        () =>
+          (popup.style.display =
+            popup.style.display === "block" ? "none" : "block")
+      );
+
+
+      function closeNotification() {
+        popup.style.display = "none";
+      }
+      
+      document.addEventListener("click", (e) => {
+        if (!popup.contains(e.target) && !bell.contains(e.target)) {
+          popup.style.display = "none";
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", updateNavbar);
+
+    </script>
+   
+<script>
+function toggleProfileMenu() {
+  const menu = document.getElementById("profileMenu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function (e) {
+  const menu = document.getElementById("profileMenu");
+  const profile = document.querySelector(".profile-img");
+
+  if (!menu || !profile) return;
+
+  if (!menu.contains(e.target) && !profile.contains(e.target)) {
+    menu.style.display = "none";
+  }
+});
+</script>
+<script>
+const paymentSelect = document.getElementById("paymentSelect");
+const paymentDetails = document.getElementById("paymentDetails");
+const upiSection = document.getElementById("upiSection");
+const detailsForm = document.getElementById("detailsForm");
+const successOverlay = document.getElementById("successOverlay");
+
+paymentSelect.addEventListener("change", function () {
+    paymentDetails.style.display = "none";
+    upiSection.style.display = "none";
+    detailsForm.style.display = "none";
+    successOverlay.style.display = "none";
+
+    if (this.value === "gpay") {
+        paymentDetails.style.display = "block";
+        upiSection.style.display = "block";
+    }
+});
+
+document.getElementById("enterDetails").onclick = () => {
+    upiSection.style.display = "none";
+    detailsForm.style.display = "block";
+};
+
+document.getElementById("confirmPayment").onclick = () => {
+    successOverlay.style.display = "flex";
+};
+</script>
+
+
+  </body>
+</html>

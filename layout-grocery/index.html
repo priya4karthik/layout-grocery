@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Market</title>
+    <link href="images/logo.png" rel="icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Nunito Sans", sans-serif;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR */
+      .nav-link {
+        font-weight: 700;
+      }
+      .nav-link:hover {
+        color: #4caf50;
+      }
+      .nav-link.active {
+        color: #4caf50 !important;
+      }
+      .navbar-toggler {
+        border: none;
+      }
+      .navbar-toggler-icon {
+        filter: invert(1);
+      }
+
+      /* HEADER */
+      .header-bottom {
+        padding: 20px 0;
+      }
+      .search-box {
+        background: #4caf50;
+        border-radius: 50px;
+        padding: 8px 20px;
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+      .search-box input {
+        background: #4caf50 !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #fff !important;
+        padding: 0;
+      }
+      .search-box input::placeholder {
+        color: #eaffea;
+      }
+      .search-box input:focus {
+        outline: none;
+        background: #4caf50 !important;
+        color: #fff;
+      }
+      .search-box button {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #4caf50;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        color: white;
+      }
+
+      /* REGISTER */
+      .register-btn {
+        background: #4caf50;
+        color: #fff;
+        border: none;
+        padding: 8px 22px;
+        border-radius: 8px;
+        font-size: 17px;
+        transition: all 0.3s ease;
+      }
+      .register-btn:hover {
+        background: #388e3c;
+        box-shadow: 0 6px 16px rgba(76, 175, 80, 0.35);
+        transform: translateY(-1px);
+      }
+
+      /* ICONS */
+      .user-icons i {
+        font-size: 22px;
+        color: #4caf50;
+        cursor: pointer;
+      }
+      .user-icons i:hover {
+        color: #000;
+      }
+/* Dropdown */
+.profile-dropdown{
+    position:absolute;
+    top:55px;
+    right:0;
+    width:260px;
+    background:#4CAF50;
+    border-radius:10px;
+    display:none;
+    z-index:3000;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    overflow:hidden;
+    text-align: left;
+}
+
+.profile-title{
+    padding:15px;
+    font-size:20px;
+    color:#fff;
+    font-weight:700;
+    border-bottom:1px solid rgba(255,255,255,.3);
+}
+
+.profile-dropdown a{
+    display:block;
+    padding:12px 15px;
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.profile-dropdown a:hover{
+    background:rgba(0,0,0,.1);
+}
+
+.profile-dropdown .logout{
+    font-weight:700;
+}
+      /* MODAL */
+      .auth-modal {
+        border-radius: 18px;
+        overflow: hidden;
+        min-height: 420px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      }
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 10;
+        background-color: #fff;
+        border-radius: 50%;
+      }
+
+      /* FORM */
+      .auth-form {
+        background: #fff;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+      }
+      .auth-input {
+        border-radius: 30px;
+        padding: 14px 20px;
+        border: 1.5px solid #64bd5c;
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+      .auth-btn {
+        background: #4caf50;
+        color: #fff;
+        border-radius: 30px;
+        font-size: 14px;
+        padding: 10px 30px;
+        border: 2px solid #4caf50;
+        transition: all 0.3s ease;
+      }
+      .auth-btn:hover {
+        background: #f29b03;
+        color: white;
+        border-color: #4caf50;
+        box-shadow: 0 8px 18px rgba(76, 175, 80, 0.35);
+        transform: translateY(-1px);
+      }
+
+      /* SUCCESS OVERLAY */
+      .success-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(76, 175, 80, 0.9);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        font-weight: 600;
+        text-align: center;
+        border-radius: 18px;
+        z-index: 99;
+        display: none;
+        padding: 20px;
+      }
+      .success-overlay.signup {
+        right: 0;
+        left: auto;
+        background: rgba(242, 155, 3, 0.9);
+      }
+
+      /* DIVIDER */
+      .divider {
+        text-align: center;
+        margin: 30px 0 20px;
+        position: relative;
+        font-size: 14px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 120px;
+        height: 1px;
+        background: rgb(93, 87, 87);
+      }
+      .divider::before {
+        left: 0;
+      }
+      .divider::after {
+        right: 0;
+      }
+
+      /* SOCIAL ICONS */
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+        border: 1px solid #4caf50;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      .social-icons img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        cursor: pointer;
+      }
+
+      /* IMAGE */
+      .auth-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: #f29b03;
+        color: #000;
+        padding: 50px 0 20px;
+        font-family: "Nunito Sans", sans-serif;
+        margin-top: auto;
+      }
+      .footer h6 {
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+      .footer a {
+        display: block;
+        color: #000;
+        text-decoration: none;
+        margin-bottom: 8px;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+      .profile-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+      }
+      .footer-social-icons i {
+        font-size: 21px;
+        background: #fff;
+        padding: 8px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(0, 0, 0, 0.2);
+        margin-top: 10px;
+        padding-top: 15px;
+        font-size: 14px;
+        text-align: center;
+      }
+      .footer-social-icons i:hover {
+        transform: scale(1.1);
+      }
+      @media (max-width: 768px) {
+        .footer {
+          text-align: center;
+        }
+        .footer-social-icons {
+          justify-content: center;
+        }
+        .footer-img {
+          justify-content: center;
+          align-items: center;
+        }
+      }
+      .profile-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+/* HERO SECTION */
+.hero-section {
+  position: relative;
+  min-height: 85vh;
+  background: url("https://telephonyme.com/wp-content/uploads/2017/06/r2.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+}
+
+.hero-content h2 {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 15px;
+}
+
+/* BUTTONS */
+.btn-shop {
+  background: #4CAF50;
+  color: #fff;
+  border-radius: 30px;
+  padding: 10px 26px;
+  font-weight: 600;
+}
+
+.btn-shop:hover {
+  background: #43a047;
+}
+
+.btn-link-custom {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+/* RATING BAR */
+.rating-bar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+  color: #000;
+}
+
+.avatar-group img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  margin-left: -10px;
+}
+
+.avatar-group img:first-child {
+  margin-left: 0;
+}
+
+.plus-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffc107;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* MOBILE SPACING */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 75vh;
+    text-align: center;
+  }
+  .rating-bar {
+    justify-content: center;
+  }
+}
+/* SECTION */
+.why-choose {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.why-choose h2 {
+  text-align: center;
+  color: #f59e0b;
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
+/* CARD */
+.choose-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px 20px;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.choose-card:hover {
+  transform: translateY(-6px);
+}
+
+/* IMAGE CIRCLE */
+.choose-img {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.choose-img img {
+  width: 85%;
+  height: auto;
+}
+
+/* TEXT */
+.choose-card h6 {
+  font-weight: 600;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .choose-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+/* SECTION */
+.categories-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.categories-section h2 {
+  text-align: center;
+  color: #f59e0b;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+/* CATEGORY ITEM */
+.category-item {
+  text-align: center;
+}
+
+.category-img {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.category-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-item:hover .category-img {
+  transform: scale(1.05);
+}
+
+.category-item p {
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .category-img {
+    width: 130px;
+    height: 130px;
+  }
+}
+/* SECTION */
+.deals-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.deals-section h2 {
+  text-align: center;
+  color: #ff9800;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+/* DEAL CARD */
+.deal-card {
+  text-align: center;
+}
+
+.deal-img {
+  width: 100%;
+  height: 260px;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.deal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deal-card p {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+/* BUTTON */
+.btn-deal {
+  background: #2fb82f;
+  color: #fff;
+  padding: 10px 34px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+.btn-deal:hover {
+  background: #28a428;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .deal-img {
+    height: 200px;
+  }
+}
+/* SECTION */
+.featured-section {
+  padding: 60px 0;
+}
+
+.featured-section h2 {
+  text-align: center;
+  color: #ff9800;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+  background: #f3f3f3;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* IMAGE */
+.product-img {
+  position: relative;
+  height: 190px;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BADGE */
+.badge-off {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #b7e221;
+  color: #000;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* WISHLIST */
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+  color: #1db954;
+}
+
+/* BODY */
+.product-body {
+  padding: 15px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-meta span {
+  font-size: 14px;
+  color: #2e7d32;
+}
+
+.rating {
+  color: #ffc107;
+  font-size: 14px;
+}
+
+.product-title {
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.product-weight {
+  font-size: 13px;
+  color: #777;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.price {
+  font-weight: 700;
+}
+
+/* ADD BUTTON */
+.btn-add {
+  border: 1px solid #000;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.btn-add i {
+  color: #e91e63;
+}
+/* FAQ SECTION */
+.faq-section {
+  padding: 60px 0;
+  background: #fff;
+  text-align: center;
+}
+.faq-section h2{
+  text-align: center;
+  color: #ff9800;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+/* ACCORDION CARD */
+.faq-item {
+  border: 1px solid #ffe7c2;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+/* QUESTION */
+.accordion-button {
+  font-weight: 600;
+  font-size: 18px;
+  padding: 20px;
+  background: #fff;
+}
+
+.accordion-button:not(.collapsed) {
+  background: #fff;
+  box-shadow: none;
+  color: #000;
+}
+
+/* REMOVE DEFAULT BLUE */
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+/* ANSWER */
+.accordion-body {
+  padding: 0 20px 20px;
+  font-size: 15px;
+  color: #333;
+}
+
+/* CUSTOM ARROW */
+.accordion-button::after {
+  background-size: 16px;
+}
+
+/* LINK STYLE */
+.accordion-body a {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .accordion-button {
+    font-size: 16px;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="header-bottom">
+      <div class="container">
+        <div class="row align-items-center text-center text-md-start">
+          <div class="col-md-3 mb-3 mb-md-0">
+            <img src="images/logo.png" width="100" height="80" alt="logo" />
+          </div>
+          <div class="col-md-6 mb-3 mb-md-0">
+            <div class="search-box">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search Product Categories"
+              />
+              <button><i class="bi bi-search"></i></button>
+            </div>
+          </div>
+          <div class="col-md-3 text-center text-md-end">
+            <button
+              id="registerBtn"
+              class="register-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#loginModal"
+            >
+              Register
+            </button>
+            <div
+              id="userIcons"
+              class="user-icons d-none align-items-center justify-content-end gap-3 position-relative" >
+              
+              <a href="whishlist.html"><i class="bi bi-heart"></i></a>
+              <a href="addtocart.html"><i class="bi bi-cart"></i></a>
+              <i class="bi bi-bell" id="notificationBell"></i>
+              <img
+                src="images/profile.png"
+                class="profile-img"
+                width="36"
+                height="36"
+                onclick="toggleProfileMenu()"
+              />
+                <div class="profile-dropdown" id="profileMenu">
+        <div class="profile-title">My Accounts</div>
+        <a href="myaccount.html">Personal Information</a>
+        <a href="myorder.html">My order</a>
+        <a href="trackorder.html">Tracking order</a>
+        <a href="passwordmanager.html">Password Manager</a>
+        <a href="logout.html" class="logout" onclick="logout()">Logout</a>
+    </div>
+</div>
+              <!-- <button style="border: none; color: #4caf50" onclick="logout()">
+                Logout
+              </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <button
+          class="navbar-toggler text-white"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-center" id="menu">
+          <ul class="navbar-nav gap-4 gap-lg-5 text-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shopping.html">Shopping</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="category.html">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blogs.html">Blogs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content auth-modal">
+          <button
+            type="button"
+            class="btn-close modal-close"
+            data-bs-dismiss="modal"
+          ></button>
+          <div class="row g-0 h-100">
+            <div class="col-lg-6 auth-form">
+              <div class="success-overlay" id="loginSuccess">
+                ✅ Login Successful! Welcome back.
+              </div>
+              <h2 class="fw-bold mb-4 text-center">Login Here!</h2>
+              <input
+                type="email"
+                class="form-control auth-input"
+                placeholder="Enter your e-mail"
+              />
+              <input
+                type="password"
+                class="form-control auth-input"
+                placeholder="Password"
+              />
+              <div
+                class="d-flex align-items-center justify-content-between mb-4"
+              >
+                <button class="btn auth-btn px-5" onclick="loginUser()">
+                  Login
+                </button>
+                <a href="#" class="forgot-link">Forget your password?</a>
+              </div>
+              <div class="divider">Sign Up Using</div>
+              <div class="social-icons">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/281/281764.png"
+                />
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                />
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+                />
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                />
+              </div>
+              <p class="text-center mt-4 small">
+                Don’t have an account?
+                <span
+                  class="create-link text-warning"
+                  style="cursor: pointer"
+                  onclick="toggleModal('loginModal','registerModal')"
+                  >Create New Account</span
+                >
+              </p>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block auth-image">
+              <img src="images/loginpage.png" alt="groceries" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content auth-modal">
+          <button
+            type="button"
+            class="btn-close modal-close"
+            data-bs-dismiss="modal"
+          ></button>
+          <div class="row g-0 h-100">
+            <div class="col-lg-6 d-none d-lg-block auth-image">
+              <img src="images/signup.png" alt="groceries" />
+            </div>
+            <div class="col-lg-6 auth-form">
+              <div class="success-overlay signup" id="signupSuccess">
+                🎉 Signup Successful! Your account is ready.
+              </div>
+              <h2 class="fw-bold mb-4 text-center">Sign Up</h2>
+              <input
+                type="text"
+                class="form-control auth-input"
+                placeholder="Enter your Full Name"
+              />
+              <input
+                type="email"
+                class="form-control auth-input"
+                placeholder="Enter your E-mail"
+              />
+              <input
+                type="password"
+                class="form-control auth-input"
+                placeholder="Password"
+              />
+              <div
+                class="d-flex align-items-center justify-content-between mb-4"
+              >
+                <button class="btn auth-btn px-5" onclick="registerUser()">
+                  Sign up
+                </button>
+              </div>
+              <p class="text-center mt-4 small">
+                Already have an account?
+                <span
+                  class="create-link text-warning"
+                  style="cursor: pointer"
+                  onclick="toggleModal('registerModal','loginModal')"
+                  >Login</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- HERO -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1>Explore Fresh & Healthy</h1>
+      <h2>Convenience and Trust your way</h2>
+
+      <p>
+        Your trusted online grocery store for quick, easy, and reliable shopping—
+        freshness delivered within hours.
+      </p>
+
+      <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+        <a href="#" class="btn btn-shop">
+          Shop now →
+        </a>
+        <a href="#" class="btn btn-link-custom">
+          Enquiry Furniture
+        </a>
+      </div>
+
+      <!-- RATING BAR -->
+      <div class="rating-bar">
+        <div class="avatar-group d-flex">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg">
+        </div>
+
+        <div class="plus-circle">+</div>
+
+        <div>
+          <strong>4.9k Ratings+</strong><br>
+          <small class="text-muted">Trusted by 50k customers</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="why-choose">
+  <div class="container">
+    <h2>Why Choose Us!</h2>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Card 1 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="choose-card">
+          <div class="choose-img">
+            <img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png">
+          </div>
+          <h6>Fresh & Handpicked</h6>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="choose-card">
+          <div class="choose-img">
+            <img src="https://cdn-icons-png.flaticon.com/512/2830/2830306.png">
+          </div>
+          <h6>Fast & Reliable Delivery</h6>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="choose-card">
+          <div class="choose-img">
+            <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+          </div>
+          <h6>Affordable Prices</h6>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="choose-card">
+          <div class="choose-img">
+            <img src="https://cdn-icons-png.flaticon.com/512/706/706164.png">
+          </div>
+          <h6>Wide Variety</h6>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="choose-card">
+          <div class="choose-img">
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">
+          </div>
+          <h6>Quality & Trust</h6>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="categories-section">
+  <div class="container">
+    <h2>Categories</h2>
+
+    <div class="row justify-content-center g-4">
+
+      <!-- Category 1 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-item">
+          <div class="category-img">
+            <img src="images/vege.png">
+          </div>
+          <p>Vegtables</p>
+        </div>
+      </div>
+
+      <!-- Category 2 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-item">
+          <div class="category-img">
+            <img src="images/fruits.png">
+          </div>
+          <p>Fresh fruits</p>
+        </div>
+      </div>
+
+      <!-- Category 3 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-item">
+          <div class="category-img">
+            <img src="images/milk.png">
+          </div>
+          <p>Milk&egg</p>
+        </div>
+      </div>
+
+      <!-- Category 4 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-item">
+          <div class="category-img">
+            <img src="images/nuts.png">
+          </div>
+          <p>Dry fruits</p>
+        </div>
+      </div>
+
+      <!-- Category 5 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-item">
+          <div class="category-img">
+            <img src="images/household.png">
+          </div>
+          <p>House hold</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="deals-section">
+  <div class="container">
+    <h2>Deals flat 25% off</h2>
+
+    <div class="row g-5 justify-content-center">
+
+      <!-- Deal 1 -->
+      <div class="col-12 col-md-6">
+        <div class="deal-card">
+          <div class="deal-img">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999">
+          </div>
+          <p>Fresh vegtables have 25% OFF</p>
+          <a href="shopping.html" class="btn btn-deal">Shop now</a>
+        </div>
+      </div>
+
+      <!-- Deal 2 -->
+      <div class="col-12 col-md-6">
+        <div class="deal-card">
+          <div class="deal-img">
+            <img src="images/fruitss.png">
+          </div>
+          <p>Fresh fruits have 25% OFF</p>
+          <a href="shopping.html" class="btn btn-deal">Shop now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="container">
+    <h2>Featured products</h2>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Product 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-img">
+            <span class="badge-off">20% off</span>
+            <i class="bi bi-heart wishlist"></i>
+            <img src="images/strawberry.png">
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Fruits</span>
+              <div class="rating">
+                <i class="bi bi-star-fill"></i> 4.5
+              </div>
+            </div>
+            <div class="product-title">Fresh Strawberry</div>
+            <div class="product-weight">500g</div>
+
+            <div class="product-footer">
+              <div class="price">$56</div>
+              <button class="btn btn-add">
+                Add <i class="bi bi-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-img">
+            <span class="badge-off">20% off</span>
+            <i class="bi bi-heart wishlist"></i>
+            <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6">
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Vegetables</span>
+              <div class="rating">
+                <i class="bi bi-star-fill"></i> 4.5
+              </div>
+            </div>
+            <div class="product-title">Fresh combo</div>
+            <div class="product-weight">500g</div>
+
+            <div class="product-footer">
+              <div class="price">$56</div>
+              <button class="btn btn-add">
+                Add <i class="bi bi-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-img">
+            <span class="badge-off">20% off</span>
+            <i class="bi bi-heart wishlist"></i>
+            <img src="images/lemon.png">
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Fruits</span>
+              <div class="rating">
+                <i class="bi bi-star-fill"></i> 4.5
+              </div>
+            </div>
+            <div class="product-title">Fresh lemon</div>
+            <div class="product-weight">500g</div>
+
+            <div class="product-footer">
+              <div class="price">$56</div>
+              <button class="btn btn-add">
+                Add <i class="bi bi-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="faq-section">
+  <div class="container">
+    <div class="accordion" id="faqAccordion">
+<h2>FAQ</h2>
+      <!-- FAQ 1 -->
+      <div class="faq-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button"
+            data-bs-toggle="collapse" data-bs-target="#faq1">
+            1.) Do you offer free delivery?
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse show"
+          data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, we offer free standard delivery on all orders above ₹5,000.
+            Express and scheduled delivery options are also available at checkout.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button"
+            data-bs-toggle="collapse" data-bs-target="#faq2">
+            2.) How long will it take to receive my order?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse"
+          data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Delivery times vary based on your location and the product availability.
+            Most orders are delivered within 5–10 business days.
+            Custom-made items may take longer.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button"
+            data-bs-toggle="collapse" data-bs-target="#faq3">
+            3.) Can I return or exchange grocery after purchase?
+          </button>
+        </h2>
+        <div id="faq3" class="accordion-collapse collapse"
+          data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, you can return eligible items within 7 days of delivery.
+            Items must be unused and in original condition.
+            Please check our <a href="#">Return Policy</a> for details.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="faq-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button"
+            data-bs-toggle="collapse" data-bs-target="#faq4">
+            4.) How can I contact customer support?
+          </button>
+        </h2>
+        <div id="faq4" class="accordion-collapse collapse"
+          data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            You can reach us via live chat, email at support@furnishop.com,
+            or call our helpline at 1800-123-4567 (Mon–Sat, 10 AM – 6 PM).
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <!-- <img src="images/footer-img.png" height="95" class="mb-3" /> <br> -->
+        <div class="row">
+          <!-- <div class="col-md-3 mb-4">
+    <img src="images/logo.png" class="profile-circle">
+    <img src="images/footer-img.png" height="95" class="footer-img">
+    <p class="fw-semibold">Follow Us On :</p>
+    <div class="footer-social-icons d-flex">
+        <i class="bi bi-facebook"></i>
+        <i class="bi bi-instagram"></i>
+        <i class="bi bi-whatsapp"></i>
+    </div>
+</div> -->
+          <!-- LEFT -->
+           
+          <div class="col-md-3 mb-4 text-center">
+            <!-- Logo on top -->
+            <img src="images/logo.png" width="100" height="80" class="mb-3" /><br>
+
+            <!-- Profile Image -->
+            <!-- <img src="images/footer-img.png" height="95" class="mb-3" /> -->
+
+            <!-- Follow Us Text -->
+            <p class="fw-semibold mb-2">Follow Us On :</p>
+
+            <!-- Social Icons -->
+            <div
+              class="footer-social-icons d-flex justify-content-center gap-2"
+            >
+              <i class="bi bi-facebook"></i>
+              <i class="bi bi-instagram"></i>
+              <i class="bi bi-whatsapp"></i>
+            </div>
+          </div>
+
+          <div class="col-md-2 mb-4">
+            <h6>Company</h6>
+            <a href="#">About us</a>
+            <a href="#">Blog</a>
+            <a href="#">Contact us</a>
+            <a href="#">Career</a>
+          </div>
+          <div class="col-md-2 mb-4">
+            <h6>Customer Service</h6>
+            <a href="#">My Account</a>
+            <a href="#">Track your order</a>
+            <a href="#">Return</a>
+            <a href="#">FAQ</a>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h6>Our Information</h6>
+            <a href="#">Privacy</a>
+            <a href="#">User terms & Conditions</a>
+            <a href="#">Return Policy</a>
+          </div>
+          <div class="col-md-2 mb-4">
+            <h6>Contact Info</h6>
+            <p>123-456-789</p>
+            <p>example@gmail.com</p>
+            <p>72, North Street<br />Mumbai-001</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          © 2025 My Market. All rights reserved.<br />
+          <a href="#">Terms & Conditions | Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- NOTIFICATION POPUP -->
+    <div
+      id="notificationPopup"
+      class="notification-popup"
+      style="
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: #4caf50;
+        color: #000;
+        padding: 16px 20px;
+        border-radius: 10px;
+        display: none;
+        z-index: 9999;
+        width: 850px;
+      "
+    >
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <strong>Order Updates</strong
+        ><button class="close-btn" onclick="closeNotification()">×</button>
+      </div>
+      <ul style="padding-left: 18px; margin: 0; list-style: disc">
+        <li>
+          Your order has been placed successfully! We'll notify you once it's
+          out for delivery.
+        </li>
+        <li>
+          Good news! Your groceries are on the way. Track your delivery in real
+          time.
+        </li>
+        <li>Your order has been delivered. Thank you for shopping with us!</li>
+      </ul>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function toggleModal(closeId, openId) {
+        bootstrap.Modal.getInstance(document.getElementById(closeId)).hide();
+        new bootstrap.Modal(document.getElementById(openId)).show();
+      }
+
+      function updateNavbar() {
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+        const registerBtn = document.getElementById("registerBtn");
+        const userIcons = document.getElementById("userIcons");
+        if (isLoggedIn === "true") {
+          registerBtn.classList.add("d-none");
+          userIcons.classList.remove("d-none");
+          userIcons.classList.add("d-flex");
+        } else {
+          registerBtn.classList.remove("d-none");
+          userIcons.classList.add("d-none");
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("isLoggedIn");
+        window.location.reload();
+      }
+
+      function loginUser() {
+        const modalEl = document.getElementById("loginModal");
+        const modal =
+          bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+
+        // Show success overlay
+        const overlay = document.getElementById("loginSuccess");
+        overlay.style.display = "flex";
+
+        // Hide overlay after 2 sec, then close modal
+        setTimeout(() => {
+          overlay.style.display = "none";
+          modal.hide(); // <- closes the modal
+        }, 2000);
+
+        localStorage.setItem("isLoggedIn", "true");
+        updateNavbar();
+      }
+
+      function registerUser() {
+        const modalEl = document.getElementById("registerModal");
+        const modal =
+          bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+
+        // Show success overlay
+        const overlay = document.getElementById("signupSuccess");
+        overlay.style.display = "flex";
+
+        // Hide overlay after 2 sec, then close modal
+        setTimeout(() => {
+          overlay.style.display = "none";
+          modal.hide(); // <- closes the modal
+        }, 2000);
+
+        localStorage.setItem("isLoggedIn", "true");
+        updateNavbar();
+      }
+
+      // Notification popup
+      const bell = document.getElementById("notificationBell");
+      const popup = document.getElementById("notificationPopup");
+      bell.addEventListener(
+        "click",
+        () =>
+          (popup.style.display =
+            popup.style.display === "block" ? "none" : "block")
+      );
+
+
+      function closeNotification() {
+        popup.style.display = "none";
+      }
+      
+      document.addEventListener("click", (e) => {
+        if (!popup.contains(e.target) && !bell.contains(e.target)) {
+          popup.style.display = "none";
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", updateNavbar);
+
+    </script>
+   
+<script>
+function toggleProfileMenu() {
+  const menu = document.getElementById("profileMenu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function (e) {
+  const menu = document.getElementById("profileMenu");
+  const profile = document.querySelector(".profile-img");
+
+  if (!menu || !profile) return;
+
+  if (!menu.contains(e.target) && !profile.contains(e.target)) {
+    menu.style.display = "none";
+  }
+});
+</script>
+
+  </body>
+</html>
